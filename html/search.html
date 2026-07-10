@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "outline": "#8d7168",
+                            "on-tertiary-fixed": "#1b1c1b",
+                            "tertiary-fixed-dim": "#c8c6c5",
+                            "on-secondary-container": "#66625d",
+                            "error-container": "#ffdad6",
+                            "on-tertiary-container": "#f2f0ef",
+                            "secondary-fixed-dim": "#ccc5bf",
+                            "on-tertiary-fixed-variant": "#474746",
+                            "on-primary": "#ffffff",
+                            "primary-fixed": "#ffdbd0",
+                            "on-primary-fixed-variant": "#832600",
+                            "on-primary-fixed": "#390c00",
+                            "surface-tint": "#ac3400",
+                            "inverse-primary": "#ffb59d",
+                            "tertiary": "#555554",
+                            "surface-container-highest": "#e9e1dd",
+                            "tertiary-fixed": "#e4e2e1",
+                            "on-tertiary": "#ffffff",
+                            "surface-container-lowest": "#ffffff",
+                            "surface-container": "#f4ece8",
+                            "tertiary-container": "#6d6d6c",
+                            "surface-container-high": "#eee7e3",
+                            "error": "#ba1a1a",
+                            "on-primary-container": "#ffece7",
+                            "on-secondary": "#ffffff",
+                            "inverse-surface": "#33302d",
+                            "on-surface": "#1e1b19",
+                            "primary": "#9b2f00",
+                            "secondary": "#625e59",
+                            "secondary-container": "#e5ded8",
+                            "on-secondary-fixed": "#1e1b17",
+                            "on-background": "#1e1b19",
+                            "secondary-fixed": "#e8e1db",
+                            "primary-container": "#c2410c",
+                            "outline-variant": "#e1bfb5",
+                            "background": "#fff8f5",
+                            "surface-container-low": "#faf2ee",
+                            "surface-dim": "#e0d8d5",
+                            "on-error": "#ffffff",
+                            "surface-variant": "#e9e1dd",
+                            "primary-fixed-dim": "#ffb59d",
+                            "on-surface-variant": "#59413a",
+                            "surface": "#fff8f5",
+                            "on-secondary-fixed-variant": "#4a4641",
+                            "inverse-on-surface": "#f7efeb",
+                            "on-error-container": "#93000a",
+                            "surface-bright": "#fff8f5"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "unit": "4px",
+                            "container-padding-desktop": "32px",
+                            "gutter": "20px",
+                            "sidebar-width": "260px",
+                            "container-padding-mobile": "16px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Geist"],
+                            "display": ["Geist"],
+                            "body-lg": ["Geist"],
+                            "headline-lg-mobile": ["Geist"],
+                            "body-md": ["Geist"],
+                            "label-md": ["Geist Mono"],
+                            "label-sm": ["Geist Mono"],
+                            "headline-lg": ["Geist"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                        }
+                    }
+                }
+            }
+        } catch (_e) { }</script>
+    <meta charset="utf-8">
+</head>
+
+<body class="bg-background text-on-surface min-h-screen flex font-body-md">
+    <!-- SideNavBar (Shared Component) -->
+    <aside
+        class="bg-surface-container-low border-r border-outline-variant fixed left-0 top-0 h-screen w-[260px] flex flex-col gap-1 p-4 z-20">
+        <!-- Header -->
+        <div class="mb-6 flex items-center gap-3 p-2">
+            <div
+                class="w-8 h-8 rounded-md bg-primary flex items-center justify-center text-on-primary font-bold text-lg">
+                A</div>
+            <div>
+                <div class="font-headline-md text-headline-md font-semibold text-on-surface">Acme Studio</div>
+                <div class="font-label-sm text-label-sm text-on-surface-variant">Product Team</div>
+            </div>
+        </div>
+        <!-- CTA -->
+        <button
+            class="mb-4 w-full bg-primary text-on-primary rounded-lg py-2 px-4 font-label-md text-label-md hover:bg-surface-tint transition-colors flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            New Project
+        </button>
+        <!-- Navigation Links -->
+        <nav class="flex-1 flex flex-col gap-1"><a
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg p-2 flex items-center gap-3 cursor-pointer active:scale-[0.98]"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">grid_view</span>
+                <span class="font-label-md text-label-md">Dashboard</span>
+            </a>
+            <!-- Active Tab: Search -->
+            <a href="#"
+                class="text-primary font-semibold bg-secondary-container rounded-lg p-2 flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]"
+                    style="font-variation-settings: 'FILL' 1;">search</span>
+                <span class="font-label-md text-label-md">Search</span>
+            </a>
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg p-2 flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">inbox</span>
+                <span class="font-label-md text-label-md">Inbox</span>
+            </a>
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg p-2 flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">task_alt</span>
+                <span class="font-label-md text-label-md">My Tasks</span>
+            </a>
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg p-2 flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">folder_open</span>
+                <span class="font-label-md text-label-md">Projects</span>
+            </a>
+        </nav>
+        <!-- Footer Links -->
+        <div class="mt-auto flex flex-col gap-1 border-t border-outline-variant pt-4">
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg p-2 flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">settings</span>
+                <span class="font-label-md text-label-md">Settings</span>
+            </a>
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg p-2 flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">help_outline</span>
+                <span class="font-label-md text-label-md">Help</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-[260px] w-full min-h-screen flex flex-col">
+        <!-- TopNavBar (Shared Component) -->
+        <header class="bg-surface border-b border-outline-variant shadow-sm docked full-width top-0 z-10 sticky">
+            <div class="flex justify-between items-center h-14 px-6 w-full max-w-[calc(100%-260px)]">
+                <!-- Brand / Left Side -->
+                <div class="flex items-center gap-6">
+                    <span class="font-headline-md text-headline-md font-bold text-primary">Studio</span>
+                    <nav class="hidden md:flex items-center gap-4">
+                        <a href="#"
+                            class="text-secondary hover:text-on-surface transition-all font-label-md text-label-md">Projects</a>
+                        <a href="#"
+                            class="text-secondary hover:text-on-surface transition-all font-label-md text-label-md">Team</a>
+                        <a href="#"
+                            class="text-secondary hover:text-on-surface transition-all font-label-md text-label-md">Timeline</a>
+                    </nav>
+                </div>
+                <!-- Right Side Actions -->
+                <div class="flex items-center gap-4">
+                    <button
+                        class="text-on-surface bg-surface border border-outline-variant hover:bg-surface-container-high px-3 py-1.5 rounded-[6px] font-label-md text-label-md transition-colors shadow-[0_1px_2px_rgba(28,25,23,0.04)]">
+                        Invite
+                    </button>
+                    <div class="flex items-center gap-2 text-on-surface-variant">
+                        <button
+                            class="hover:bg-surface-container-high p-1.5 rounded-full transition-colors flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[20px]">notifications</span>
+                        </button>
+                        <button
+                            class="hover:bg-surface-container-high p-1.5 rounded-full transition-colors flex items-center justify-center">
+                            <img alt="User profile" class="w-6 h-6 rounded-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPCZt5Z8L-wJSzAgHmiFz9P1e_IAGYCkPCsdbO-XmwhbnAhr-Av0VU5nA5xhJNgWsIZnFSV8LYiL8hmrtOhEZAt6-OmKxRCfXgm67nnqLk7G0fIYFMNdSvPeLLCeClPYpqWB9tjD8GMNFjJ9HhJEopw9LWOsK9bFrLibfPvCXnEYrL1dC3WSdM2CFgqu2Svc2o0v_sV4i3b0VFDq8ifXaiwUKDjWQidRgx_2trXMcA61u5Q7JMkSeWkvIQVT1dceXLme1tkgSczP0">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Search Canvas -->
+        <div class="flex-1 p-container-padding-desktop max-w-[1000px] mx-auto w-full">
+            <!-- Large Search Input Area -->
+            <div class="mb-10 pt-8">
+                <div class="relative flex items-center w-full">
+                    <span class="material-symbols-outlined absolute left-4 text-secondary text-[24px]">search</span>
+                    <input autofocus=""
+                        class="search-input w-full bg-surface-container-lowest border-outline-variant text-on-surface font-body-lg text-body-lg rounded-xl pl-12 pr-4 py-4 focus:ring-0 focus:border-primary transition-all shadow-[0_1px_2px_rgba(28,25,23,0.04)] placeholder:text-secondary-fixed-dim"
+                        placeholder="Search across all projects, tasks, and people..." type="text">
+                    <!-- Quick Filters right in the search bar -->
+                    <div class="absolute right-4 flex items-center gap-2">
+                        <kbd
+                            class="hidden sm:inline-block px-2 py-1 bg-surface-container-high border border-outline-variant rounded font-label-sm text-label-sm text-on-surface-variant">⌘
+                            K</kbd>
+                    </div>
+                </div>
+                <!-- Filter Chips -->
+                <div class="flex items-center gap-3 mt-4 overflow-x-auto pb-2">
+                    <span
+                        class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mr-2">Filters:</span>
+                    <button
+                        class="bg-primary-container text-on-primary-container border border-primary rounded-full px-3 py-1 font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">done_all</span> All
+                    </button>
+                    <button
+                        class="bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high rounded-full px-3 py-1 font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">task_alt</span> Tasks
+                    </button>
+                    <button
+                        class="bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high rounded-full px-3 py-1 font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">folder_open</span> Projects
+                    </button>
+                    <button
+                        class="bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high rounded-full px-3 py-1 font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">group</span> People
+                    </button>
+                </div>
+            </div>
+            <!-- Results Area - Bento Grid Style -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Recent Tasks (Takes up 2 columns) -->
+                <div class="md:col-span-2 space-y-4">
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Recent Tasks</h2>
+                    <div
+                        class="bg-surface-container-lowest rounded-[10px] border border-outline-variant shadow-[0_1px_2px_rgba(28,25,23,0.04)] overflow-hidden">
+                        <!-- List Item 1 -->
+                        <div
+                            class="flex items-start gap-4 p-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+                            <div class="mt-1">
+                                <span
+                                    class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors text-[20px]">radio_button_unchecked</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3 class="font-body-md text-body-md font-medium text-on-surface">Update Homepage
+                                        Hero Image</h3>
+                                    <span
+                                        class="font-label-sm text-label-sm text-secondary font-mono bg-surface-container px-1.5 py-0.5 rounded">TSK-4092</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant">
+                                    <span class="flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-[14px]">folder</span> Website
+                                        Redesign</span>
+                                    <span class="text-tertiary-fixed-dim">•</span>
+                                    <span class="flex items-center gap-1"><span
+                                            class="w-2 h-2 rounded-full bg-[#f59e0b]"></span> In Progress</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- List Item 2 -->
+                        <div
+                            class="flex items-start gap-4 p-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors cursor-pointer group">
+                            <div class="mt-1">
+                                <span
+                                    class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors text-[20px]">radio_button_unchecked</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3 class="font-body-md text-body-md font-medium text-on-surface">Draft Q3 Marketing
+                                        Copy</h3>
+                                    <span
+                                        class="font-label-sm text-label-sm text-secondary font-mono bg-surface-container px-1.5 py-0.5 rounded">TSK-4088</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant">
+                                    <span class="flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-[14px]">folder</span> Q3
+                                        Campaign</span>
+                                    <span class="text-tertiary-fixed-dim">•</span>
+                                    <span class="flex items-center gap-1"><span
+                                            class="w-2 h-2 rounded-full bg-[#ef4444]"></span> Overdue</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- List Item 3 -->
+                        <div
+                            class="flex items-start gap-4 p-4 hover:bg-surface-container-low transition-colors cursor-pointer group">
+                            <div class="mt-1">
+                                <span class="material-symbols-outlined text-primary text-[20px]"
+                                    style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h3
+                                        class="font-body-md text-body-md font-medium text-on-surface line-through opacity-70">
+                                        Review Design System Updates</h3>
+                                    <span
+                                        class="font-label-sm text-label-sm text-secondary font-mono bg-surface-container px-1.5 py-0.5 rounded opacity-70">TSK-4071</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 font-label-sm text-label-sm text-on-surface-variant opacity-70">
+                                    <span class="flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-[14px]">folder</span> Core
+                                        System</span>
+                                    <span class="text-tertiary-fixed-dim">•</span>
+                                    <span class="flex items-center gap-1 text-[#10b981]">Done</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Projects & People (Takes up 1 column) -->
+                <div class="space-y-6">
+                    <!-- Projects-->
+                    <div>
+                        <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Projects</h2>
+                        <div
+                            class="bg-surface-container-lowest rounded-[10px] border border-outline-variant shadow-[0_1px_2px_rgba(28,25,23,0.04)] p-4 flex flex-col gap-3">
+                            <div
+                                class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+                                <div
+                                    class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-[18px]">web</span>
+                                </div>
+                                <div>
+                                    <div class="font-body-md text-body-md font-medium text-on-surface">Website Redesign
+                                    </div>
+                                    <div class="font-label-sm text-label-sm font-mono text-secondary">PRJ-012</div>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+                                <div
+                                    class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-[18px]">campaign</span>
+                                </div>
+                                <div>
+                                    <div class="font-body-md text-body-md font-medium text-on-surface">Q3 Campaign</div>
+                                    <div class="font-label-sm text-label-sm font-mono text-secondary">PRJ-014</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- People Card -->
+                    <div>
+                        <h2 class="font-headline-md text-headline-md text-on-surface mb-4">People</h2>
+                        <div
+                            class="bg-surface-container-lowest rounded-[10px] border border-outline-variant shadow-[0_1px_2px_rgba(28,25,23,0.04)] p-4 flex flex-col gap-3">
+                            <div
+                                class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+                                <img alt="Avatar" class="w-8 h-8 rounded-full object-cover"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq3O8klMv92li7S4VnAAgtbThT6CchIiwklCXE3X8JL7bWYbXZs8zTY6sYsLIiIHOFehMOkBMQnIeZFRPj4-ew54ZvZTZP54UiU0t4WzqNJx8Iq_yKt8D-8aqbnmVOl530ie7tXK9kFPZWx1M-LML55h1iLHIhiDZ-KbGB250B1Rq98tQFEGpC8ZraDkJuZ6Ah0ph7egGXWJkp21qJdJK0OwWC0uZI_kZ-F51dq9VTnUeWhbfrUm8DrT1SSmtQX25QAxXnTap0ocw">
+                                <div>
+                                    <div class="font-body-md text-body-md font-medium text-on-surface">Sarah Jenkins
+                                    </div>
+                                    <div class="font-label-sm text-label-sm text-secondary">Design Lead</div>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+                                <img alt="Avatar" class="w-8 h-8 rounded-full object-cover"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp4_ktUSHg_e-FctUYBk4x_VtRLJkp_MswQsO9oS9hYb8hwzeRYiLJE6beBEV_i0UQhsna2X2pqpdgCtl4-S-hUs9falhpaHvyyewMxAPUT2C9R8QFMxb8Y5r1uv8WcX24hIf223Ur3_G_qg9PCLu5WUyyqEp47J4XHRy4SWjPHpaEXbxpxF1SlgipZsQnAj1wuc2bWou4jaZiRpBAMeX56uE6B-oyq4R4Og1d_5s6e1japokjokn9HxVzj_3EZB0UKlYvcsOXvaA">
+                                <div>
+                                    <div class="font-body-md text-body-md font-medium text-on-surface">Marcus Chen</div>
+                                    <div class="font-label-sm text-label-sm text-secondary">Frontend Engineer</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

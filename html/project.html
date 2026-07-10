@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Acme Studio - Project Board</title>
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+                rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+                rel="stylesheet" />
+        <script src="https://unpkg.com/@phosphor-icons/web"></script>
+        <script id="tailwind-config">
+                tailwind.config = {
+                        darkMode: "class",
+                        theme: {
+                                extend: {
+                                        "colors": {
+                                                "on-background": "#1e1b19",
+                                                "error-container": "#ffdad6",
+                                                "on-secondary-fixed": "#1e1b17",
+                                                "tertiary-container": "#6d6d6c",
+                                                "surface-container-lowest": "#ffffff",
+                                                "inverse-primary": "#ffb59d",
+                                                "on-primary-container": "#ffece7",
+                                                "on-primary-fixed": "#390c00",
+                                                "on-error": "#ffffff",
+                                                "outline": "#8d7168",
+                                                "error": "#ba1a1a",
+                                                "surface-variant": "#e9e1dd",
+                                                "background": "#fff8f5",
+                                                "on-error-container": "#93000a",
+                                                "inverse-surface": "#33302d",
+                                                "on-primary": "#ffffff",
+                                                "surface-bright": "#fff8f5",
+                                                "on-tertiary-fixed-variant": "#474746",
+                                                "surface-container": "#f4ece8",
+                                                "on-secondary-container": "#66625d",
+                                                "tertiary-fixed-dim": "#c8c6c5",
+                                                "primary-fixed": "#ffdbd0",
+                                                "surface-container-high": "#eee7e3",
+                                                "surface-dim": "#e0d8d5",
+                                                "tertiary-fixed": "#e4e2e1",
+                                                "secondary": "#625e59",
+                                                "surface": "#fff8f5",
+                                                "surface-container-low": "#faf2ee",
+                                                "on-tertiary-container": "#f2f0ef",
+                                                "secondary-fixed": "#e8e1db",
+                                                "on-tertiary": "#ffffff",
+                                                "on-primary-fixed-variant": "#832600",
+                                                "primary-fixed-dim": "#ffb59d",
+                                                "outline-variant": "#e1bfb5",
+                                                "secondary-fixed-dim": "#ccc5bf",
+                                                "surface-container-highest": "#e9e1dd",
+                                                "on-tertiary-fixed": "#1b1c1b",
+                                                "primary-container": "#c2410c",
+                                                "surface-tint": "#ac3400",
+                                                "inverse-on-surface": "#f7efeb",
+                                                "tertiary": "#555554",
+                                                "secondary-container": "#e5ded8",
+                                                "on-secondary": "#ffffff",
+                                                "on-surface-variant": "#59413a",
+                                                "primary": "#9b2f00",
+                                                "on-secondary-fixed-variant": "#4a4641",
+                                                "on-surface": "#1e1b19"
+                                        },
+                                        "borderRadius": {
+                                                "DEFAULT": "0.25rem",
+                                                "lg": "0.5rem",
+                                                "xl": "0.75rem",
+                                                "full": "9999px"
+                                        },
+                                        "spacing": {
+                                                "container-padding-desktop": "32px",
+                                                "container-padding-mobile": "16px",
+                                                "sidebar-width": "260px",
+                                                "gutter": "20px",
+                                                "unit": "4px"
+                                        },
+                                        "fontFamily": {
+                                                "headline-md": [
+                                                        "Geist"
+                                                ],
+                                                "headline-lg-mobile": [
+                                                        "Geist"
+                                                ],
+                                                "body-lg": [
+                                                        "Geist"
+                                                ],
+                                                "headline-lg": [
+                                                        "Geist"
+                                                ],
+                                                "body-md": [
+                                                        "Geist"
+                                                ],
+                                                "label-md": [
+                                                        "Geist Mono"
+                                                ],
+                                                "display": [
+                                                        "Geist"
+                                                ],
+                                                "label-sm": [
+                                                        "Geist Mono"
+                                                ]
+                                        },
+                                        "fontSize": {
+                                                "headline-md": [
+                                                        "20px",
+                                                        {
+                                                                "lineHeight": "28px",
+                                                                "fontWeight": "600"
+                                                        }
+                                                ],
+                                                "headline-lg-mobile": [
+                                                        "20px",
+                                                        {
+                                                                "lineHeight": "28px",
+                                                                "fontWeight": "600"
+                                                        }
+                                                ],
+                                                "body-lg": [
+                                                        "16px",
+                                                        {
+                                                                "lineHeight": "24px",
+                                                                "fontWeight": "400"
+                                                        }
+                                                ],
+                                                "headline-lg": [
+                                                        "24px",
+                                                        {
+                                                                "lineHeight": "32px",
+                                                                "letterSpacing": "-0.01em",
+                                                                "fontWeight": "600"
+                                                        }
+                                                ],
+                                                "body-md": [
+                                                        "14px",
+                                                        {
+                                                                "lineHeight": "20px",
+                                                                "fontWeight": "400"
+                                                        }
+                                                ],
+                                                "label-md": [
+                                                        "13px",
+                                                        {
+                                                                "lineHeight": "16px",
+                                                                "letterSpacing": "0.02em",
+                                                                "fontWeight": "500"
+                                                        }
+                                                ],
+                                                "display": [
+                                                        "32px",
+                                                        {
+                                                                "lineHeight": "40px",
+                                                                "letterSpacing": "-0.02em",
+                                                                "fontWeight": "600"
+                                                        }
+                                                ],
+                                                "label-sm": [
+                                                        "11px",
+                                                        {
+                                                                "lineHeight": "14px",
+                                                                "letterSpacing": "0.03em",
+                                                                "fontWeight": "500"
+                                                        }
+                                                ]
+                                        }
+                                },
+                        },
+                }
+        </script>
+        <style>
+                body {
+                        background-color: #ffffff;
+                }
+
+                .card-shadow {
+                        box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+                }
+
+                .custom-scrollbar::-webkit-scrollbar {
+                        height: 6px;
+                        width: 6px;
+                }
+
+                .custom-scrollbar::-webkit-scrollbar-track {
+                        background: transparent;
+                }
+
+                .custom-scrollbar::-webkit-scrollbar-thumb {
+                        background-color: #e0d8d5;
+                        border-radius: 9999px;
+                }
+
+                .priority-urgent {
+                        border-left-color: #B91C1C;
+                }
+
+                .priority-high {
+                        border-left-color: #B45309;
+                }
+
+                .priority-medium {
+                        border-left-color: #A8A29E;
+                }
+        </style>
+</head>
+
+<body class="text-on-background font-body-md h-screen overflow-hidden flex">
+        <!-- SideNavBar -->
+        <nav
+                class="fixed left-0 top-0 h-screen w-[260px] bg-surface-container-low border-r border-outline-variant flex flex-col gap-1 p-4 z-20">
+                <div class="mb-8 px-2 flex flex-col gap-1">
+                        <span class="font-headline-md text-headline-md font-semibold text-on-surface">Acme Studio</span>
+                        <span class="font-label-md text-label-md text-on-surface-variant">Product Team</span>
+                </div>
+                <div class="flex-1 flex flex-col gap-1"><button
+                                class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98] w-full text-left"><span
+                                        class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 0;">grid_view</span><span
+                                        class="font-label-md text-label-md">Dashboard</span></button>
+                        <button
+                                class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98] w-full text-left">
+                                <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 0;">search</span>
+                                <span class="font-label-md text-label-md">Search</span>
+                        </button>
+                        <button
+                                class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98] w-full text-left">
+                                <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 0;">inbox</span>
+                                <span class="font-label-md text-label-md">Inbox</span>
+                        </button>
+                        <button
+                                class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98] w-full text-left">
+                                <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 0;">task_alt</span>
+                                <span class="font-label-md text-label-md">My Tasks</span>
+                        </button>
+                        <button
+                                class="flex items-center gap-3 px-3 py-2 text-primary font-semibold bg-secondary-container rounded-lg cursor-pointer active:scale-[0.98] w-full text-left">
+                                <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 0;">folder_open</span>
+                                <span class="font-label-md text-label-md">Projects</span>
+                        </button>
+                </div>
+                <button
+                        class="mt-4 flex items-center justify-center gap-2 bg-primary text-on-primary py-2 px-4 rounded-lg font-label-md text-label-md hover:bg-primary/90 transition-colors cursor-pointer active:scale-[0.98]">
+                        <i class="ph ph-plus"></i>
+                        New Project
+                </button>
+                <div class="mt-auto flex flex-col gap-1 pt-4 border-t border-outline-variant">
+                        <button
+                                class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98] w-full text-left">
+                                <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 0;">settings</span>
+                                <span class="font-label-md text-label-md">Settings</span>
+                        </button>
+                        <button
+                                class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98] w-full text-left">
+                                <span class="material-symbols-outlined"
+                                        style="font-variation-settings: 'FILL' 0;">help_outline</span>
+                                <span class="font-label-md text-label-md">Help</span>
+                        </button>
+                </div>
+        </nav>
+        <!-- Main Content Wrapper -->
+        <div class="flex-1 ml-[260px] flex flex-col h-screen overflow-hidden">
+                <!-- TopNavBar -->
+                <header
+                        class="flex justify-between items-center h-14 px-6 w-full bg-surface border-b border-outline-variant z-10 flex-shrink-0">
+                        <div class="flex items-center gap-4">
+                                <span class="font-headline-md text-headline-md font-bold text-primary">Studio</span>
+                                <div class="h-6 w-[1px] bg-outline-variant mx-2"></div>
+                                <div class="flex items-center gap-2 text-secondary font-label-md text-label-md">
+                                        <span
+                                                class="hover:text-on-surface transition-all cursor-pointer">Projects</span>
+                                        <i class="ph ph-caret-right text-tertiary-fixed-dim"></i>
+                                        <span class="text-on-surface font-semibold">Product Launch</span>
+                                </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                                <div class="flex gap-6 h-full items-center">
+                                        <button
+                                                class="text-primary border-b-2 border-primary h-14 font-label-md text-label-md">Projects</button>
+                                        <button
+                                                class="text-secondary hover:text-on-surface transition-all h-14 font-label-md text-label-md">Team</button>
+                                        <button
+                                                class="text-secondary hover:text-on-surface transition-all h-14 font-label-md text-label-md">Timeline</button>
+                                </div>
+                                <div class="h-6 w-[1px] bg-outline-variant mx-2"></div>
+                                <div class="flex items-center gap-4">
+                                        <button class="text-secondary hover:text-on-surface transition-all">
+                                                <span class="material-symbols-outlined">notifications</span>
+                                        </button>
+                                        <button class="text-secondary hover:text-on-surface transition-all">
+                                                <span class="material-symbols-outlined">account_circle</span>
+                                        </button>
+                                        <button
+                                                class="bg-primary text-on-primary px-3 py-1.5 rounded font-label-md text-label-md hover:bg-primary/90 transition-colors">
+                                                Invite
+                                        </button>
+                                </div>
+                        </div>
+                </header>
+                <!-- Board Area -->
+                <main class="flex-1 flex overflow-hidden bg-white">
+                        <!-- Columns Container -->
+                        <div class="flex-1 flex overflow-x-auto custom-scrollbar p-6 gap-6 h-full">
+                                <!-- Backlog Column -->
+                                <div class="flex-shrink-0 w-80 flex flex-col gap-4">
+                                        <div class="flex items-center justify-between px-1">
+                                                <h3
+                                                        class="font-headline-md text-body-md font-semibold text-on-surface flex items-center gap-2">
+                                                        Backlog <span
+                                                                class="bg-surface-container-highest text-secondary px-2 py-0.5 rounded-full font-label-sm text-label-sm">3</span>
+                                                </h3>
+                                                <button class="text-secondary hover:text-on-surface"><i
+                                                                class="ph ph-plus"></i></button>
+                                        </div>
+                                        <div class="flex flex-col gap-3 overflow-y-auto custom-scrollbar pb-10">
+                                                <!-- Task Card -->
+                                                <div
+                                                        class="bg-white rounded-[10px] border border-outline-variant p-3 flex flex-col gap-3 border-l-[3px] priority-medium hover:border-primary transition-colors cursor-pointer group">
+                                                        <div class="flex justify-between items-start gap-2">
+                                                                <span
+                                                                        class="font-label-md text-label-sm text-secondary">PROJ-14</span>
+                                                                <button
+                                                                        class="opacity-0 group-hover:opacity-100 text-secondary hover:text-on-surface"><i
+                                                                                class="ph ph-dots-three"></i></button>
+                                                        </div>
+                                                        <p
+                                                                class="font-body-md text-body-md text-on-surface line-clamp-2">
+                                                                Draft initial marketing copy for the landing page</p>
+                                                        <div class="flex items-center justify-between mt-1">
+                                                                <div class="flex -space-x-2">
+                                                                        <div
+                                                                                class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center border border-white font-label-sm text-[10px] text-on-surface">
+                                                                                JD</div>
+                                                                </div>
+                                                                <div
+                                                                        class="flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+                                                                        <i class="ph ph-calendar-blank"></i> 5 days left
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                </div>
+                                <!-- To Do Column -->
+                                <div class="flex-shrink-0 w-80 flex flex-col gap-4">
+                                        <div class="flex items-center justify-between px-1">
+                                                <h3
+                                                        class="font-headline-md text-body-md font-semibold text-on-surface flex items-center gap-2">
+                                                        To Do <span
+                                                                class="bg-surface-container-highest text-secondary px-2 py-0.5 rounded-full font-label-sm text-label-sm">2</span>
+                                                </h3>
+                                                <button class="text-secondary hover:text-on-surface"><i
+                                                                class="ph ph-plus"></i></button>
+                                        </div>
+                                        <div class="flex flex-col gap-3 overflow-y-auto custom-scrollbar pb-10">
+                                                <!-- Task Card -->
+                                                <div
+                                                        class="bg-white rounded-[10px] border border-outline-variant p-3 flex flex-col gap-3 border-l-[3px] priority-high hover:border-primary transition-colors cursor-pointer group">
+                                                        <div class="flex justify-between items-start gap-2">
+                                                                <span
+                                                                        class="font-label-md text-label-sm text-secondary">PROJ-12</span>
+                                                                <button
+                                                                        class="opacity-0 group-hover:opacity-100 text-secondary hover:text-on-surface"><i
+                                                                                class="ph ph-dots-three"></i></button>
+                                                        </div>
+                                                        <p
+                                                                class="font-body-md text-body-md text-on-surface line-clamp-2">
+                                                                Finalize user research synthesis document</p>
+                                                        <div class="flex items-center justify-between mt-1">
+                                                                <div class="flex -space-x-2">
+                                                                        <div
+                                                                                class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center border border-white font-label-sm text-[10px] text-white">
+                                                                                AS</div>
+                                                                        <div
+                                                                                class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center border border-white font-label-sm text-[10px] text-on-surface">
+                                                                                +1</div>
+                                                                </div>
+                                                                <div
+                                                                        class="flex items-center gap-1 text-secondary font-label-sm text-label-sm">
+                                                                        <i class="ph ph-calendar-blank"></i> 2 days left
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                </div>
+                                <!-- In Progress Column -->
+                                <div class="flex-shrink-0 w-80 flex flex-col gap-4">
+                                        <div class="flex items-center justify-between px-1">
+                                                <h3
+                                                        class="font-headline-md text-body-md font-semibold text-on-surface flex items-center gap-2">
+                                                        In Progress <span
+                                                                class="bg-surface-container-highest text-secondary px-2 py-0.5 rounded-full font-label-sm text-label-sm">1</span>
+                                                </h3>
+                                                <button class="text-secondary hover:text-on-surface"><i
+                                                                class="ph ph-plus"></i></button>
+                                        </div>
+                                        <div class="flex flex-col gap-3 overflow-y-auto custom-scrollbar pb-10">
+                                                <!-- Active Task Card -->
+                                                <div
+                                                        class="bg-white rounded-[10px] border-[1.5px] border-primary card-shadow p-3 flex flex-col gap-3 border-l-[3px] priority-urgent cursor-pointer">
+                                                        <div class="flex justify-between items-start gap-2">
+                                                                <span
+                                                                        class="font-label-md text-label-sm text-secondary">PROJ-09</span>
+                                                                <button class="text-secondary hover:text-on-surface"><i
+                                                                                class="ph ph-dots-three"></i></button>
+                                                        </div>
+                                                        <p
+                                                                class="font-body-md text-body-md text-on-surface font-semibold line-clamp-2">
+                                                                Design system final review</p>
+                                                        <div class="flex items-center justify-between mt-1">
+                                                                <div class="flex -space-x-2">
+                                                                        <div
+                                                                                class="w-6 h-6 rounded-full bg-primary flex items-center justify-center border border-white font-label-sm text-[10px] text-white">
+                                                                                ME</div>
+                                                                </div>
+                                                                <div
+                                                                        class="flex items-center gap-1 text-error font-label-sm text-label-sm">
+                                                                        <i class="ph ph-warning-circle"></i> Overdue
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                </div>
+                                <!-- Done Column -->
+                                <div class="flex-shrink-0 w-80 flex flex-col gap-4">
+                                        <div class="flex items-center justify-between px-1">
+                                                <h3
+                                                        class="font-headline-md text-body-md font-semibold text-on-surface flex items-center gap-2">
+                                                        Done <span
+                                                                class="bg-surface-container-highest text-secondary px-2 py-0.5 rounded-full font-label-sm text-label-sm">12</span>
+                                                </h3>
+                                                <button class="text-secondary hover:text-on-surface"><i
+                                                                class="ph ph-plus"></i></button>
+                                        </div>
+                                        <div
+                                                class="flex flex-col gap-3 overflow-y-auto custom-scrollbar pb-10 opacity-70">
+                                                <!-- Task Card -->
+                                                <div
+                                                        class="bg-surface-container-lowest rounded-[10px] border border-outline-variant p-3 flex flex-col gap-3 border-l-[3px] priority-medium">
+                                                        <div class="flex justify-between items-start gap-2">
+                                                                <span
+                                                                        class="font-label-md text-label-sm text-secondary line-through">PROJ-04</span>
+                                                        </div>
+                                                        <p
+                                                                class="font-body-md text-body-md text-secondary line-clamp-2 line-through">
+                                                                Setup initial repository</p>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                        <!-- Task Drawer (Right Side) -->
+                        <aside
+                                class="w-[400px] border-l border-outline-variant bg-surface-container-lowest h-full flex flex-col flex-shrink-0 shadow-sm z-10">
+                                <div class="p-6 border-b border-outline-variant flex justify-between items-start">
+                                        <div
+                                                class="flex items-center gap-2 text-secondary font-label-md text-label-sm mb-2">
+                                                <span>PROJ-09</span>
+                                                <span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+                                                <span class="flex items-center gap-1">
+                                                        <div class="w-2 h-2 rounded-full bg-[#B91C1C]"></div> Urgent
+                                                </span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                                <button class="text-secondary hover:text-on-surface p-1"><i
+                                                                class="ph ph-link"></i></button>
+                                                <button class="text-secondary hover:text-on-surface p-1"><i
+                                                                class="ph ph-x"></i></button>
+                                        </div>
+                                </div>
+                                <div class="flex-1 overflow-y-auto custom-scrollbar p-6 flex flex-col gap-6">
+                                        <input class="font-headline-lg text-headline-lg font-semibold text-on-surface bg-transparent border-none p-0 focus:ring-0 w-full"
+                                                type="text" value="Design system final review" />
+                                        <div
+                                                class="flex flex-col gap-4 bg-surface-bright rounded-lg p-4 border border-outline-variant/50">
+                                                <div class="flex items-center justify-between">
+                                                        <span
+                                                                class="font-label-md text-label-sm text-secondary w-24">Assignee</span>
+                                                        <div class="flex items-center gap-2 flex-1">
+                                                                <div
+                                                                        class="w-6 h-6 rounded-full bg-primary flex items-center justify-center font-label-sm text-[10px] text-white">
+                                                                        ME</div>
+                                                                <span class="font-body-md text-body-md">Maria E.</span>
+                                                        </div>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                        <span class="font-label-md text-label-sm text-secondary w-24">Due
+                                                                Date</span>
+                                                        <div
+                                                                class="flex items-center gap-2 flex-1 text-error font-body-md text-body-md">
+                                                                <i class="ph ph-calendar-blank"></i> Yesterday
+                                                        </div>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                        <span
+                                                                class="font-label-md text-label-sm text-secondary w-24">Status</span>
+                                                        <div class="flex items-center gap-2 flex-1">
+                                                                <span
+                                                                        class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-sm text-label-sm">In
+                                                                        Progress</span>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                        <div class="flex flex-col gap-2">
+                                                <h4 class="font-label-md text-label-md text-on-surface font-semibold">
+                                                        Description</h4>
+                                                <p
+                                                        class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                                        Review the final state of the core components in Figma and
+                                                        verify alignment with the implemented React components. Pay
+                                                        special attention to the new date picker accessibility
+                                                        requirements.
+                                                </p>
+                                        </div>
+                                        <div class="border-t border-outline-variant pt-6 mt-4 flex flex-col gap-4">
+                                                <h4 class="font-label-md text-label-md text-on-surface font-semibold">
+                                                        Activity</h4>
+                                                <div class="flex gap-3">
+                                                        <div
+                                                                class="w-8 h-8 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center font-label-sm text-xs text-on-surface">
+                                                                JD</div>
+                                                        <div class="flex flex-col gap-1">
+                                                                <div class="flex items-center gap-2">
+                                                                        <span
+                                                                                class="font-label-md text-label-sm text-on-surface font-semibold">John
+                                                                                D.</span>
+                                                                        <span
+                                                                                class="font-label-sm text-label-sm text-secondary">2
+                                                                                hours ago</span>
+                                                                </div>
+                                                                <p
+                                                                        class="font-body-md text-body-md text-on-surface-variant bg-surface-container px-3 py-2 rounded-lg rounded-tl-none">
+                                                                        I've pushed the latest fixes for the contrast
+                                                                        ratios.</p>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                </div>
+                                <div class="p-4 border-t border-outline-variant bg-surface-bright">
+                                        <div class="flex items-center gap-2">
+                                                <div
+                                                        class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center font-label-sm text-xs text-white">
+                                                        ME</div>
+                                                <div class="flex-1 relative">
+                                                        <input class="w-full bg-white border border-outline-variant rounded-full py-2 pl-4 pr-10 font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/10"
+                                                                placeholder="Add a comment..." type="text" />
+                                                        <button
+                                                                class="absolute right-2 top-1/2 -translate-y-1/2 text-secondary hover:text-primary"><i
+                                                                        class="ph ph-paper-plane-right"></i></button>
+                                                </div>
+                                        </div>
+                                </div>
+                        </aside>
+                </main>
+        </div>
+</body>
+
+</html>

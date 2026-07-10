@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "outline": "#8d7168",
+                            "on-tertiary-fixed": "#1b1c1b",
+                            "tertiary-fixed-dim": "#c8c6c5",
+                            "on-secondary-container": "#66625d",
+                            "error-container": "#ffdad6",
+                            "on-tertiary-container": "#f2f0ef",
+                            "secondary-fixed-dim": "#ccc5bf",
+                            "on-tertiary-fixed-variant": "#474746",
+                            "on-primary": "#ffffff",
+                            "primary-fixed": "#ffdbd0",
+                            "on-primary-fixed-variant": "#832600",
+                            "on-primary-fixed": "#390c00",
+                            "surface-tint": "#ac3400",
+                            "inverse-primary": "#ffb59d",
+                            "tertiary": "#555554",
+                            "surface-container-highest": "#e9e1dd",
+                            "tertiary-fixed": "#e4e2e1",
+                            "on-tertiary": "#ffffff",
+                            "surface-container-lowest": "#ffffff",
+                            "surface-container": "#f4ece8",
+                            "tertiary-container": "#6d6d6c",
+                            "surface-container-high": "#eee7e3",
+                            "error": "#ba1a1a",
+                            "on-primary-container": "#ffece7",
+                            "on-secondary": "#ffffff",
+                            "inverse-surface": "#33302d",
+                            "on-surface": "#1e1b19",
+                            "primary": "#9b2f00",
+                            "secondary": "#625e59",
+                            "secondary-container": "#e5ded8",
+                            "on-secondary-fixed": "#1e1b17",
+                            "on-background": "#1e1b19",
+                            "secondary-fixed": "#e8e1db",
+                            "primary-container": "#c2410c",
+                            "outline-variant": "#e1bfb5",
+                            "background": "#fff8f5",
+                            "surface-container-low": "#faf2ee",
+                            "surface-dim": "#e0d8d5",
+                            "on-error": "#ffffff",
+                            "surface-variant": "#e9e1dd",
+                            "primary-fixed-dim": "#ffb59d",
+                            "on-surface-variant": "#59413a",
+                            "surface": "#fff8f5",
+                            "on-secondary-fixed-variant": "#4a4641",
+                            "inverse-on-surface": "#f7efeb",
+                            "on-error-container": "#93000a",
+                            "surface-bright": "#fff8f5"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "unit": "4px",
+                            "container-padding-desktop": "32px",
+                            "gutter": "20px",
+                            "sidebar-width": "260px",
+                            "container-padding-mobile": "16px"
+                        },
+                        "fontFamily": {
+                            "headline-md": ["Geist", "sans-serif"],
+                            "display": ["Geist", "sans-serif"],
+                            "body-lg": ["Geist", "sans-serif"],
+                            "headline-lg-mobile": ["Geist", "sans-serif"],
+                            "body-md": ["Geist", "sans-serif"],
+                            "label-md": ["Geist Mono", "monospace"],
+                            "label-sm": ["Geist Mono", "monospace"],
+                            "headline-lg": ["Geist", "sans-serif"]
+                        },
+                        "fontSize": {
+                            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                        }
+                    }
+                }
+            }
+        } catch (_e) { }</script>
+    <meta charset="utf-8">
+</head>
+
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex">
+    <!-- SideNavBar (Shared Component) -->
+    <nav
+        class="bg-surface-container-low fixed left-0 top-0 h-screen w-[260px] border-r border-outline-variant flex flex-col gap-1 p-4 z-20">
+        <!-- Header -->
+        <div class="px-3 py-4 mb-4 flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+                <span class="material-symbols-outlined text-[18px]">architecture</span>
+            </div>
+            <div>
+                <h1 class="font-headline-md text-headline-md font-semibold text-on-surface">Acme Studio</h1>
+                <p class="font-label-sm text-label-sm text-on-surface-variant">Product Team</p>
+            </div>
+        </div>
+        <!-- CTA -->
+        <button
+            class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md py-2 px-4 rounded mb-6 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            New Project
+        </button>
+        <!-- Main Tabs -->
+        <div class="flex-1 flex flex-col gap-1"><a
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md py-2 px-3 rounded-lg flex items-center gap-3 cursor-pointer active:scale-[0.98]"
+                href="#">
+                <span class="material-symbols-outlined text-[20px]">grid_view</span>
+                Dashboard
+            </a>
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md py-2 px-3 rounded-lg flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">search</span>
+                Search
+            </a>
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md py-2 px-3 rounded-lg flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">inbox</span>
+                Inbox
+            </a>
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md py-2 px-3 rounded-lg flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">task_alt</span>
+                My Tasks
+            </a>
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md py-2 px-3 rounded-lg flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">folder_open</span>
+                Projects
+            </a>
+        </div>
+        <!-- Footer Tabs -->
+        <div class="flex flex-col gap-1 mt-auto border-t border-outline-variant pt-4">
+            <!-- Active State: Settings -->
+            <a href="#"
+                class="text-primary font-semibold bg-secondary-container rounded-lg py-2 px-3 flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined icon-fill text-[20px]">settings</span>
+                Settings
+            </a>
+            <a href="#"
+                class="text-on-surface-variant hover:bg-surface-container-high transition-colors font-body-md text-body-md py-2 px-3 rounded-lg flex items-center gap-3 cursor-pointer active:scale-[0.98]">
+                <span class="material-symbols-outlined text-[20px]">help_outline</span>
+                Help
+            </a>
+        </div>
+    </nav>
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 ml-[260px] flex flex-col min-h-screen">
+        <!-- TopNavBar (Shared Component) -->
+        <header
+            class="bg-surface border-b border-outline-variant shadow-sm fixed top-0 flex justify-between items-center h-14 px-6 w-full max-w-[calc(100%-260px)] z-10">
+            <div class="flex items-center gap-8">
+                <span class="font-headline-md text-headline-md font-bold text-primary">Studio</span>
+                <nav class="flex items-center gap-6">
+                    <a href="#"
+                        class="text-secondary hover:text-on-surface transition-all font-body-md text-body-md">Projects</a>
+                    <a href="#"
+                        class="text-secondary hover:text-on-surface transition-all font-body-md text-body-md">Team</a>
+                    <a href="#"
+                        class="text-secondary hover:text-on-surface transition-all font-body-md text-body-md">Timeline</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="bg-primary text-on-primary font-label-md text-label-md px-4 py-1.5 rounded hover:bg-primary-container transition-colors">
+                    Invite
+                </button>
+                <div class="flex items-center gap-3 text-secondary">
+                    <button class="hover:text-on-surface transition-colors flex items-center">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="hover:text-on-surface transition-colors flex items-center">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- Canvas (Settings Page) -->
+        <main class="flex-1 mt-14 p-container-padding-desktop max-w-[1440px] w-full mx-auto">
+            <div class="mb-8">
+                <h2 class="font-headline-lg text-headline-lg text-on-background">Settings</h2>
+                <p class="text-on-surface-variant mt-1">Manage your account and workspace preferences.</p>
+            </div>
+            <div class="grid grid-cols-12 gap-8 items-start">
+                <!-- Settings Navigation (Left Column) -->
+                <div class="col-span-3 flex flex-col gap-1">
+                    <a href="#"
+                        class="text-primary font-medium bg-surface-container rounded-lg py-2 px-3 flex items-center justify-between">
+                        Profile
+                        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                    </a>
+                    <a href="#"
+                        class="text-on-surface-variant hover:bg-surface-container-low transition-colors py-2 px-3 rounded-lg flex items-center justify-between">
+                        Account
+                    </a>
+                    <a href="#"
+                        class="text-on-surface-variant hover:bg-surface-container-low transition-colors py-2 px-3 rounded-lg flex items-center justify-between">
+                        Workspace
+                    </a>
+                    <a href="#"
+                        class="text-on-surface-variant hover:bg-surface-container-low transition-colors py-2 px-3 rounded-lg flex items-center justify-between">
+                        Preferences
+                    </a>
+                </div>
+                <!-- Settings Content (Right Column) -->
+                <div class="col-span-9 flex flex-col gap-6">
+                    <!-- Profile Card -->
+                    <section
+                        class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-global p-6">
+                        <h3
+                            class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant pb-4">
+                            Public Profile</h3>
+                        <div class="flex items-start gap-6 mb-8">
+                            <div class="relative w-20 h-20 rounded-full overflow-hidden border border-outline-variant">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="A professional headshot of a person in a modern office environment, warm natural lighting, minimalist aesthetic with soft earthy tones in the background, sharp focus, high-end corporate photography style."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu-Iq-Mh_5LDjmZQPULmBbS6ZzmCb-CziguhGyHnG4sHtJWbhHVGShZ9vRfa6Kkq7edMuq6j5dcvK120rXXnf3iO40BiNbEcguc399H7b5zbol8ma0fhh6qoA-WaygdcUx0t9wyPKz-5CL7pYOvsaCzPsiVzf0j9td90kKoTUKJ4GU4IfaZomQLX7-_RKZvNfJkdLgY6IQrP8XnANf0GpLUuQi66-J2Zj9HKODWQYcUL8cWD9SlB8kO_nc-Qt4thxp_N7bfmemW4w">
+                            </div>
+                            <div class="flex flex-col gap-2 pt-2">
+                                <div class="flex gap-3">
+                                    <button
+                                        class="bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors font-label-md text-label-md py-1.5 px-4 rounded">
+                                        Change Avatar
+                                    </button>
+                                    <button
+                                        class="text-error hover:text-on-error-container font-label-md text-label-md py-1.5 px-2 transition-colors">
+                                        Remove
+                                    </button>
+                                </div>
+                                <p class="text-label-sm text-on-surface-variant">JPG, GIF or PNG. 1MB max.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6 mb-6">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-label-md text-on-surface">First Name</label>
+                                <input
+                                    class="w-full rounded border border-outline-variant focus:border-primary focus:outline-none input-focus-glow px-3 py-2 bg-surface-container-lowest text-on-surface font-body-md transition-shadow"
+                                    type="text" value="Jane">
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-label-md text-on-surface">Last Name</label>
+                                <input
+                                    class="w-full rounded border border-outline-variant focus:border-primary focus:outline-none input-focus-glow px-3 py-2 bg-surface-container-lowest text-on-surface font-body-md transition-shadow"
+                                    type="text" value="Doe">
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1.5 mb-6">
+                            <label class="font-label-md text-label-md text-on-surface">Role / Title</label>
+                            <input
+                                class="w-full rounded border border-outline-variant focus:border-primary focus:outline-none input-focus-glow px-3 py-2 bg-surface-container-lowest text-on-surface font-body-md transition-shadow"
+                                type="text" value="Senior Product Designer">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="font-label-md text-label-md text-on-surface">Bio</label>
+                            <textarea
+                                class="w-full rounded border border-outline-variant focus:border-primary focus:outline-none input-focus-glow px-3 py-2 bg-surface-container-lowest text-on-surface font-body-md transition-shadow resize-none"
+                                rows="3">Designing systems that make sense. Coffee enthusiast.</textarea>
+                            <p class="text-label-sm text-on-surface-variant text-right mt-1">56 / 200 characters</p>
+                        </div>
+                    </section>
+                    <!-- Contact Card -->
+                    <section
+                        class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-global p-6">
+                        <h3
+                            class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant pb-4">
+                            Contact Information</h3>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-label-md text-on-surface">Email Address</label>
+                                <input
+                                    class="w-full rounded border border-outline-variant focus:border-primary focus:outline-none input-focus-glow px-3 py-2 bg-surface-container-lowest text-on-surface font-body-md transition-shadow"
+                                    type="email" value="jane.doe@acmestudio.com">
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-label-md text-label-md text-on-surface">Phone Number</label>
+                                <input
+                                    class="w-full rounded border border-outline-variant focus:border-primary focus:outline-none input-focus-glow px-3 py-2 bg-surface-container-lowest text-on-surface font-body-md transition-shadow"
+                                    placeholder="+1 (555) 000-0000" type="tel">
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Notifications Toggle Area -->
+                    <section
+                        class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-global p-6">
+                        <h3
+                            class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant pb-4">
+                            Notifications</h3>
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-on-surface">Email Summaries</p>
+                                    <p class="text-label-sm text-on-surface-variant">Receive a daily digest of project
+                                        activity.</p>
+                                </div>
+                                <div
+                                    class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                                    <input checked=""
+                                        class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant z-10 top-0.5 left-0.5 checked:border-primary checked:bg-primary checked:left-auto checked:right-0.5 transition-all"
+                                        id="toggle1" name="toggle" type="checkbox">
+                                    <label
+                                        class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors"
+                                        for="toggle1"></label>
+                                </div>
+                            </div>
+                            <div class="w-full h-px bg-outline-variant/50"></div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium text-on-surface">Mention Alerts</p>
+                                    <p class="text-label-sm text-on-surface-variant">Get notified immediately when
+                                        someone @mentions you.</p>
+                                </div>
+                                <div
+                                    class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                                    <input checked=""
+                                        class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant z-10 top-0.5 left-0.5 checked:border-primary checked:bg-primary checked:left-auto checked:right-0.5 transition-all"
+                                        id="toggle2" name="toggle" type="checkbox">
+                                    <label
+                                        class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-dim cursor-pointer transition-colors"
+                                        for="toggle2"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Action Buttons -->
+                    <div class="flex justify-end gap-4 mt-2">
+                        <button
+                            class="bg-transparent text-secondary hover:text-on-surface transition-colors font-label-md text-label-md py-2 px-4 rounded">
+                            Cancel
+                        </button>
+                        <button
+                            class="bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-md text-label-md py-2 px-6 rounded shadow-sm">
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>

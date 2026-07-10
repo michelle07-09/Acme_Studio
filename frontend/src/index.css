@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-mono/400.css";
+
+@theme {
+  --font-sans: 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-muted: var(--bg-muted);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+
+  --color-priority-urgent: var(--priority-urgent);
+  --color-priority-high: var(--priority-high);
+  --color-priority-medium: var(--priority-medium);
+  --color-priority-low: var(--priority-low);
+  --color-status-done: var(--status-done);
+  
+  --radius-xl: 10px;
+  --radius-lg: 10px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+}
+
+@layer base {
+  :root {
+    --bg: #FFFFFF;
+    --bg-subtle: #FAFAFA;
+    --bg-muted: #F4F4F5;
+    --border: #E7E5E4;
+    --border-strong: #D6D3D1;
+    --text-primary: #1C1917;
+    --text-secondary: #57534E;
+    --text-tertiary: #A8A29E;
+
+    --accent: #C2410C;
+    --accent-hover: #9A3412;
+    --accent-subtle: #FFF1E8;
+
+    --priority-urgent: #B91C1C;
+    --priority-high: #B45309;
+    --priority-medium: #A8A29E;
+    --priority-low: #57534E;
+    --status-done: #15803D;
+  }
+  
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Geist Sans', sans-serif;
+    font-size: 14px;
+  }
+
+  /* Specific typography scaling overrides */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  
+  .label-uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+}

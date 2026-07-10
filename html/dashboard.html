@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Acme Studio - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb59d",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#6d6d6c",
+                        "secondary-fixed": "#e8e1db",
+                        "surface-tint": "#ac3400",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#f4ece8",
+                        "surface-dim": "#e0d8d5",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed-variant": "#4a4641",
+                        "surface-container-high": "#eee7e3",
+                        "surface-variant": "#e9e1dd",
+                        "on-surface": "#1e1b19",
+                        "inverse-on-surface": "#f7efeb",
+                        "background": "#fff8f5",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#e1bfb5",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-fixed-variant": "#832600",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e9e1dd",
+                        "inverse-primary": "#ffb59d",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#625e59",
+                        "primary": "#9b2f00",
+                        "on-secondary-container": "#66625d",
+                        "surface-container-low": "#faf2ee",
+                        "on-tertiary-container": "#f2f0ef",
+                        "on-secondary": "#ffffff",
+                        "surface": "#fff8f5",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-surface-variant": "#59413a",
+                        "error": "#ba1a1a",
+                        "on-background": "#1e1b19",
+                        "on-secondary-fixed": "#1e1b17",
+                        "on-primary-container": "#ffece7",
+                        "on-tertiary-fixed": "#1b1c1b",
+                        "tertiary": "#555554",
+                        "primary-container": "#c2410c",
+                        "outline": "#8d7168",
+                        "on-primary-fixed": "#390c00",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fff8f5",
+                        "secondary-container": "#e5ded8",
+                        "inverse-surface": "#33302d",
+                        "secondary-fixed-dim": "#ccc5bf"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-mobile": "16px",
+                        "container-padding-desktop": "32px",
+                        "unit": "4px",
+                        "gutter": "20px",
+                        "sidebar-width": "260px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "label-sm": ["Geist Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-md": ["Geist Mono"],
+                        "display": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400;500;600&display=swap');
+
+        .global-shadow {
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid theme('colors.outline-variant');
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden min-h-screen flex">
+    <!-- SideNavBar -->
+    <aside
+        class="hidden md:flex flex-col gap-1 p-4 bg-surface-container-low dark:bg-surface-container-low fixed left-0 top-0 h-screen w-[260px] border-r border-outline-variant dark:border-outline-variant z-40">
+        <div class="flex items-center gap-3 mb-8 px-2">
+            <div
+                class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline-md font-bold">
+                A
+            </div>
+            <div>
+                <h2 class="font-headline-md text-headline-md font-semibold text-on-surface dark:text-on-surface">Acme
+                    Studio</h2>
+                <p class="font-label-sm text-label-sm text-on-surface-variant">Product Team</p>
+            </div>
+        </div>
+        <nav class="flex-1 flex flex-col gap-1">
+            <a class="flex items-center gap-3 px-3 py-2 text-primary dark:text-primary-fixed font-semibold bg-secondary-container dark:bg-secondary-container/20 rounded-lg cursor-pointer active:scale-[0.98]"
+                href="#">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Dashboard
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98]"
+                href="#">
+                <span class="material-symbols-outlined">search</span>
+                Search
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98]"
+                href="#">
+                <span class="material-symbols-outlined">inbox</span>
+                Inbox
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98]"
+                href="#">
+                <span class="material-symbols-outlined">task_alt</span>
+                My Tasks
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98]"
+                href="#">
+                <span class="material-symbols-outlined">folder_open</span>
+                Projects
+            </a>
+        </nav>
+        <div class="mt-auto flex flex-col gap-1">
+            <button
+                class="w-full flex items-center justify-center gap-2 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary/90 transition-colors cursor-pointer active:scale-[0.98] mb-4">
+                <span class="material-symbols-outlined">add</span>
+                New Project
+            </button>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98]"
+                href="#">
+                <span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors rounded-lg cursor-pointer active:scale-[0.98]"
+                href="#">
+                <span class="material-symbols-outlined">help_outline</span>
+                Help
+            </a>
+        </div>
+    </aside>
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col min-h-screen md:ml-[260px] w-full max-w-full">
+        <!-- TopNavBar -->
+        <header
+            class="bg-surface dark:bg-surface font-body-md text-body-md flex justify-between items-center h-14 px-6 w-full docked full-width top-0 shadow-sm border-b border-outline-variant dark:border-outline-variant z-30 sticky">
+            <div class="flex items-center gap-6">
+                <span
+                    class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed md:hidden">Studio</span>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a class="text-secondary dark:text-secondary-fixed-dim hover:text-on-surface dark:hover:text-on-surface-variant transition-all py-4"
+                        href="#">Projects</a>
+                    <a class="text-secondary dark:text-secondary-fixed-dim hover:text-on-surface dark:hover:text-on-surface-variant transition-all py-4"
+                        href="#">Team</a>
+                    <a class="text-secondary dark:text-secondary-fixed-dim hover:text-on-surface dark:hover:text-on-surface-variant transition-all py-4"
+                        href="#">Timeline</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative hidden sm:block">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+                    <input
+                        class="pl-9 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-md text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-48 transition-all"
+                        placeholder="Search..." type="text" />
+                </div>
+                <button class="text-on-surface-variant hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <button
+                    class="flex items-center gap-2 px-3 py-1.5 bg-surface-container border border-outline-variant rounded-md hover:bg-surface-container-high transition-colors text-sm font-medium">
+                    Invite
+                </button>
+                <img alt="User profile"
+                    class="w-8 h-8 rounded-full object-cover border border-outline-variant cursor-pointer"
+                    data-alt="Professional headshot of a team member in a minimalist B2B setting, clean lighting, warm terracotta accent tones in the background, sharp focus, high-end corporate aesthetic."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmEaimI7iPXv1KLcKowcVvman0JdYuL6dfAMl1kma5lIKM8qf94cLj-imepn3gmFcFgb_JeelqFMsnxBqLZgUdDOjQDzEgvGkvv4mwOTY_qU33PB2wBorM3n9jP4aIQ86i-Ljwk9jiuOrFvTZjkW_dFRqL7IiOfS7oEAS8Ub04g_WgwYATTpnLj9fGsCZPaK7H24jJ1LUmKb3gjFORsXIXSCeelj6fHRMl4I_IBkK7oqicgoFGYu6p9e7ZB6CAsNkgnn-oO38BidM" />
+            </div>
+        </header>
+        <!-- Main Canvas -->
+        <main class="flex-1 p-container-padding-mobile md:p-container-padding-desktop max-w-[1440px] mx-auto w-full">
+            <div class="mb-8">
+                <h1 class="font-display text-display text-on-background mb-2">Dashboard Overview</h1>
+                <p class="text-on-surface-variant text-body-lg font-body-lg">Here's what's happening across your active
+                    projects today.</p>
+            </div>
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- Left Column (Main Metrics & Tasks) -->
+                <div class="md:col-span-8 flex flex-col gap-6">
+                    <!-- Top Row: Metric & Health -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Active Tasks Metric -->
+                        <div class="glass-card rounded-xl p-6 global-shadow flex flex-col justify-between">
+                            <div class="flex justify-between items-start mb-6">
+                                <h3 class="font-headline-md text-headline-md text-on-surface">Active Tasks</h3>
+                                <span
+                                    class="material-symbols-outlined text-primary-container bg-primary-container/10 p-2 rounded-lg">task_alt</span>
+                            </div>
+                            <div>
+                                <div class="font-label-sm text-[48px] leading-[48px] font-semibold text-primary mb-2">
+                                    124</div>
+                                <div class="flex items-center gap-2 text-sm text-on-surface-variant">
+                                    <span
+                                        class="flex items-center text-[#166534] bg-[#dcfce7] px-1.5 py-0.5 rounded text-xs font-medium">
+                                        <span class="material-symbols-outlined text-[14px] mr-1">trending_up</span> 12%
+                                    </span>
+                                    <span>vs last week</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project Health -->
+                        <div
+                            class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant global-shadow">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="font-headline-md text-headline-md text-on-surface">Project Health</h3>
+                                <button
+                                    class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium">View
+                                    All</button>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <!-- Project 1 -->
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1.5">
+                                        <span class="font-medium text-on-surface">Website Redesign</span>
+                                        <span class="text-on-surface-variant">75%</span>
+                                    </div>
+                                    <div class="w-full bg-surface-variant rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                                <!-- Project 2 -->
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1.5">
+                                        <span class="font-medium text-on-surface">Q3 Marketing Campaign</span>
+                                        <span class="text-on-surface-variant">42%</span>
+                                    </div>
+                                    <div class="w-full bg-surface-variant rounded-full h-2">
+                                        <div class="bg-[#d97706] h-2 rounded-full" style="width: 42%"></div>
+                                    </div>
+                                </div>
+                                <!-- Project 3 -->
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1.5">
+                                        <span class="font-medium text-on-surface">New Feature Rollout</span>
+                                        <span class="text-on-surface-variant">90%</span>
+                                    </div>
+                                    <div class="w-full bg-surface-variant rounded-full h-2">
+                                        <div class="bg-[#16a34a] h-2 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Assigned to Me List -->
+                    <div
+                        class="bg-surface-container-lowest rounded-xl border border-outline-variant global-shadow overflow-hidden">
+                        <div
+                            class="p-5 border-b border-outline-variant flex justify-between items-center bg-surface-container-low/50">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Assigned to Me</h3>
+                            <div class="flex gap-2">
+                                <button
+                                    class="p-1.5 text-on-surface-variant hover:bg-surface-variant rounded transition-colors"><span
+                                        class="material-symbols-outlined text-[20px]">filter_list</span></button>
+                                <button
+                                    class="p-1.5 text-on-surface-variant hover:bg-surface-variant rounded transition-colors"><span
+                                        class="material-symbols-outlined text-[20px]">more_vert</span></button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <!-- Task Item 1 -->
+                            <div
+                                class="flex items-center justify-between p-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors group">
+                                <div class="flex items-center gap-4">
+                                    <input
+                                        class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary"
+                                        type="checkbox" />
+                                    <div>
+                                        <p
+                                            class="font-medium text-on-surface group-hover:text-primary transition-colors cursor-pointer">
+                                            Finalize design system components</p>
+                                        <p class="text-xs text-on-surface-variant mt-0.5">Website Redesign</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span
+                                        class="px-2 py-1 rounded bg-[#fef2f2] text-[#991b1b] text-xs font-medium border border-[#fca5a5]">High
+                                        Priority</span>
+                                    <span class="text-sm text-error font-medium flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                        Today</span>
+                                </div>
+                            </div>
+                            <!-- Task Item 2 -->
+                            <div
+                                class="flex items-center justify-between p-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors group">
+                                <div class="flex items-center gap-4">
+                                    <input
+                                        class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary"
+                                        type="checkbox" />
+                                    <div>
+                                        <p
+                                            class="font-medium text-on-surface group-hover:text-primary transition-colors cursor-pointer">
+                                            Review Q3 analytics report</p>
+                                        <p class="text-xs text-on-surface-variant mt-0.5">Q3 Marketing Campaign</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span
+                                        class="px-2 py-1 rounded bg-surface-variant text-on-surface-variant text-xs font-medium">Medium</span>
+                                    <span class="text-sm text-on-surface-variant flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                        Tomorrow</span>
+                                </div>
+                            </div>
+                            <!-- Task Item 3 -->
+                            <div
+                                class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors group">
+                                <div class="flex items-center gap-4">
+                                    <input
+                                        class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary"
+                                        type="checkbox" />
+                                    <div>
+                                        <p
+                                            class="font-medium text-on-surface group-hover:text-primary transition-colors cursor-pointer">
+                                            Update client presentation deck</p>
+                                        <p class="text-xs text-on-surface-variant mt-0.5">Acme Corp Rebranding</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span
+                                        class="px-2 py-1 rounded bg-surface-variant text-on-surface-variant text-xs font-medium">Low</span>
+                                    <span class="text-sm text-on-surface-variant flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-[16px]">calendar_today</span> Oct
+                                        15</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 border-t border-outline-variant bg-surface-container-low/50 text-center">
+                            <button class="text-sm text-primary font-medium hover:underline">View all 12 tasks</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Column (Activity Feed) -->
+                <div class="md:col-span-4 flex flex-col gap-6">
+                    <div
+                        class="bg-surface-container-lowest rounded-xl border border-outline-variant global-shadow p-6 flex-1">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Recent Activity</h3>
+                            <span class="material-symbols-outlined text-on-surface-variant text-[20px]">history</span>
+                        </div>
+                        <div class="relative border-l border-outline-variant ml-3 space-y-6 pb-4">
+                            <!-- Activity 1 -->
+                            <div class="relative pl-6">
+                                <span
+                                    class="absolute -left-1.5 top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-surface-container-lowest"></span>
+                                <div class="mb-1 text-sm">
+                                    <span class="font-medium text-on-surface">Sarah Jenkins</span> completed task
+                                    <span class="font-medium text-on-surface">Homepage wireframes</span>
+                                </div>
+                                <div class="text-xs text-on-surface-variant">2 hours ago • Website Redesign</div>
+                            </div>
+                            <!-- Activity 2 -->
+                            <div class="relative pl-6">
+                                <span
+                                    class="absolute -left-1.5 top-1 w-3 h-3 rounded-full bg-surface-variant border border-outline-variant ring-4 ring-surface-container-lowest"></span>
+                                <div class="mb-1 text-sm">
+                                    <span class="font-medium text-on-surface">Mike Chen</span> commented on
+                                    <span class="font-medium text-on-surface">API Integration specs</span>
+                                </div>
+                                <div
+                                    class="mt-2 p-3 bg-surface-container-low rounded-lg text-sm text-on-surface border border-outline-variant/50">
+                                    "I think we need to adjust the rate limiting before we push this to staging..."
+                                </div>
+                                <div class="text-xs text-on-surface-variant mt-2">4 hours ago • New Feature Rollout
+                                </div>
+                            </div>
+                            <!-- Activity 3 -->
+                            <div class="relative pl-6">
+                                <span
+                                    class="absolute -left-1.5 top-1 w-3 h-3 rounded-full bg-surface-variant border border-outline-variant ring-4 ring-surface-container-lowest"></span>
+                                <div class="mb-1 text-sm">
+                                    <span class="font-medium text-on-surface">You</span> created a new project
+                                    <span class="font-medium text-on-surface">Q4 OKR Planning</span>
+                                </div>
+                                <div class="text-xs text-on-surface-variant">Yesterday</div>
+                            </div>
+                            <!-- Activity 4 -->
+                            <div class="relative pl-6">
+                                <span
+                                    class="absolute -left-1.5 top-1 w-3 h-3 rounded-full bg-surface-variant border border-outline-variant ring-4 ring-surface-container-lowest"></span>
+                                <div class="mb-1 text-sm">
+                                    <span class="font-medium text-on-surface">Elena Rodriguez</span> uploaded 3 files to
+                                    <span class="font-medium text-on-surface">Brand Assets</span>
+                                </div>
+                                <div class="flex gap-2 mt-2">
+                                    <div
+                                        class="w-10 h-10 rounded bg-surface-variant border border-outline-variant flex items-center justify-center text-on-surface-variant">
+                                        <span class="material-symbols-outlined text-[20px]">image</span></div>
+                                    <div
+                                        class="w-10 h-10 rounded bg-surface-variant border border-outline-variant flex items-center justify-center text-on-surface-variant">
+                                        <span class="material-symbols-outlined text-[20px]">image</span></div>
+                                    <div
+                                        class="w-10 h-10 rounded bg-surface-variant border border-outline-variant flex items-center justify-center text-on-surface-variant">
+                                        <span class="material-symbols-outlined text-[20px]">description</span></div>
+                                </div>
+                                <div class="text-xs text-on-surface-variant mt-2">Yesterday</div>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 mt-4 text-sm font-medium text-on-surface-variant border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+                            Load More Activity
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

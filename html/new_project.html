@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>New Project - Studio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#8d7168",
+                        "on-tertiary-fixed": "#1b1c1b",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-secondary-container": "#66625d",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#f2f0ef",
+                        "secondary-fixed-dim": "#ccc5bf",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdbd0",
+                        "on-primary-fixed-variant": "#832600",
+                        "on-primary-fixed": "#390c00",
+                        "surface-tint": "#ac3400",
+                        "inverse-primary": "#ffb59d",
+                        "tertiary": "#555554",
+                        "surface-container-highest": "#e9e1dd",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#f4ece8",
+                        "tertiary-container": "#6d6d6c",
+                        "surface-container-high": "#eee7e3",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#ffece7",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#33302d",
+                        "on-surface": "#1e1b19",
+                        "primary": "#9b2f00",
+                        "secondary": "#625e59",
+                        "secondary-container": "#e5ded8",
+                        "on-secondary-fixed": "#1e1b17",
+                        "on-background": "#1e1b19",
+                        "secondary-fixed": "#e8e1db",
+                        "primary-container": "#c2410c",
+                        "outline-variant": "#e1bfb5",
+                        "background": "#fff8f5",
+                        "surface-container-low": "#faf2ee",
+                        "surface-dim": "#e0d8d5",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e9e1dd",
+                        "primary-fixed-dim": "#ffb59d",
+                        "on-surface-variant": "#59413a",
+                        "surface": "#fff8f5",
+                        "on-secondary-fixed-variant": "#4a4641",
+                        "inverse-on-surface": "#f7efeb",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#fff8f5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-padding-desktop": "32px",
+                        "gutter": "20px",
+                        "sidebar-width": "260px",
+                        "container-padding-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "display": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-md": ["Geist"],
+                        "label-md": ["Geist Mono"],
+                        "label-sm": ["Geist Mono"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        input[type="radio"]:checked+div {
+            border-color: #9b2f00;
+            /* primary */
+            box-shadow: 0 0 0 2px rgba(155, 47, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body
+    class="min-h-screen bg-background text-on-surface flex items-center justify-center p-4 antialiased selection:bg-primary-container selection:text-on-primary-container">
+    <main
+        class="w-full max-w-[640px] bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="px-8 pt-8 pb-6 border-b border-outline-variant/40">
+            <h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Create New Project</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">Set up your workspace parameters. You can
+                adjust these settings later.</p>
+        </header>
+        <!-- Form Content -->
+        <div class="p-8 flex flex-col gap-8">
+            <!-- Project Basics -->
+            <section class="flex flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                    <label class="font-label-md text-label-md text-on-surface" for="projectName">Project Name</label>
+                    <input
+                        class="w-full h-10 px-3 bg-surface-container-lowest border border-outline-variant rounded-md font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none transition-all"
+                        id="projectName" placeholder="e.g. Q4 Marketing Campaign" type="text" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="font-label-md text-label-md text-on-surface" for="projectDesc">Description <span
+                            class="text-on-surface-variant font-normal">(Optional)</span></label>
+                    <textarea
+                        class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-md font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none transition-all resize-none"
+                        id="projectDesc" placeholder="Briefly describe the goals of this project..."
+                        rows="3"></textarea>
+                </div>
+            </section>
+            <!-- Visual Identity -->
+            <section class="flex flex-col gap-3">
+                <label class="font-label-md text-label-md text-on-surface">Project Color</label>
+                <div class="flex items-center gap-4">
+                    <label class="relative cursor-pointer">
+                        <input checked="" class="peer sr-only" name="projectColor" type="radio" value="primary" />
+                        <div
+                            class="w-8 h-8 rounded-full bg-primary border-2 border-transparent transition-all flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
+                            <span
+                                class="material-symbols-outlined text-[16px] text-on-primary opacity-0 peer-checked:opacity-100 transition-opacity"
+                                style="font-variation-settings: 'FILL' 1;">check</span>
+                        </div>
+                    </label>
+                    <label class="relative cursor-pointer">
+                        <input class="peer sr-only" name="projectColor" type="radio" value="primary-container" />
+                        <div
+                            class="w-8 h-8 rounded-full bg-primary-container border-2 border-transparent transition-all flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
+                            <span
+                                class="material-symbols-outlined text-[16px] text-on-primary-container opacity-0 peer-checked:opacity-100 transition-opacity"
+                                style="font-variation-settings: 'FILL' 1;">check</span>
+                        </div>
+                    </label>
+                    <label class="relative cursor-pointer">
+                        <input class="peer sr-only" name="projectColor" type="radio" value="outline" />
+                        <div
+                            class="w-8 h-8 rounded-full bg-outline border-2 border-transparent transition-all flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
+                            <span
+                                class="material-symbols-outlined text-[16px] text-surface-container-lowest opacity-0 peer-checked:opacity-100 transition-opacity"
+                                style="font-variation-settings: 'FILL' 1;">check</span>
+                        </div>
+                    </label>
+                    <label class="relative cursor-pointer">
+                        <input class="peer sr-only" name="projectColor" type="radio" value="secondary" />
+                        <div
+                            class="w-8 h-8 rounded-full bg-secondary border-2 border-transparent transition-all flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
+                            <span
+                                class="material-symbols-outlined text-[16px] text-on-secondary opacity-0 peer-checked:opacity-100 transition-opacity"
+                                style="font-variation-settings: 'FILL' 1;">check</span>
+                        </div>
+                    </label>
+                    <label class="relative cursor-pointer">
+                        <input class="peer sr-only" name="projectColor" type="radio" value="inverse-surface" />
+                        <div
+                            class="w-8 h-8 rounded-full bg-inverse-surface border-2 border-transparent transition-all flex items-center justify-center peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
+                            <span
+                                class="material-symbols-outlined text-[16px] text-inverse-on-surface opacity-0 peer-checked:opacity-100 transition-opacity"
+                                style="font-variation-settings: 'FILL' 1;">check</span>
+                        </div>
+                    </label>
+                </div>
+            </section>
+            <!-- Team -->
+            <section class="flex flex-col gap-4">
+                <div class="flex flex-col gap-2">
+                    <label class="font-label-md text-label-md text-on-surface" for="teamMembers">Team Members</label>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50">search</span>
+                        <input
+                            class="w-full h-10 pl-10 pr-3 bg-surface-container-lowest border border-outline-variant rounded-md font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none transition-all"
+                            id="teamMembers" placeholder="Search by name or email..." type="text" />
+                    </div>
+                </div>
+                <!-- Selected Members Chips -->
+                <div class="flex flex-wrap gap-2">
+                    <div
+                        class="inline-flex items-center gap-2 px-1.5 py-1.5 pr-3 bg-surface-container-low rounded-full border border-outline-variant/30">
+                        <div
+                            class="w-6 h-6 rounded-full overflow-hidden bg-secondary-container flex items-center justify-center">
+                            <img class="w-full h-full object-cover"
+                                data-alt="A professional headshot of a young woman with dark curly hair in a bright, modern studio setting with warm natural lighting, high resolution and clean minimalist aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6UpmdANycCXZGaZZDjsUfIEVUo6XWKd7EOukdoB8CE7TvmGyRdx-UceXmUDzj_H5HrSz5VbyJYBZllulYG075tJxRJKcSK6S3KCzd8A4U5yHBdGWgfI-xh3yy60dl6nnkgc_3wx4RDeUdlo738sRnLvGKnjAvduZBNOS-cHYR5UmxWD9jSc122g9iQ30qOvli3lXy-roP_f3QTVHEADS7mYIAGpvwogLvt6VAgtID80iBFIZ3aUEuKTdpgn7UaOJ4-leQsnjq-0g" />
+                        </div>
+                        <span class="font-label-md text-label-md text-on-surface">Sarah Chen</span>
+                        <button
+                            class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center w-4 h-4 rounded-full hover:bg-error-container">
+                            <span class="material-symbols-outlined text-[14px]">close</span>
+                        </button>
+                    </div>
+                    <div
+                        class="inline-flex items-center gap-2 px-1.5 py-1.5 pr-3 bg-surface-container-low rounded-full border border-outline-variant/30">
+                        <div
+                            class="w-6 h-6 rounded-full overflow-hidden bg-primary-container flex items-center justify-center font-label-sm text-label-sm text-on-primary-container">
+                            MJ
+                        </div>
+                        <span class="font-label-md text-label-md text-on-surface">Marcus Jones</span>
+                        <button
+                            class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center w-4 h-4 rounded-full hover:bg-error-container">
+                            <span class="material-symbols-outlined text-[14px]">close</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- Footer Actions -->
+        <footer
+            class="px-8 py-4 border-t border-outline-variant/40 bg-surface-container/30 flex items-center justify-end gap-3">
+            <button
+                class="px-4 py-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-outline-variant">
+                Cancel
+            </button>
+            <button
+                class="px-6 py-2 rounded-md font-label-md text-label-md bg-primary text-on-primary hover:bg-primary/90 active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-1 focus:ring-offset-surface-container-lowest flex items-center gap-2">
+                Create Project
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+        </footer>
+    </main>
+</body>
+
+</html>
